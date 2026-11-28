@@ -1,50 +1,80 @@
-# Clearbasin Septic Systems — Laravel 13 + Filament 3 ERP & AI Site
+# Clearbasin Septic Systems
 
-Production-ready website, Filament ERP, and AI assistants for a US septic system installer (Hudson Valley, NY). Brand: **Clearbasin Septic Systems**.
+Full-stack business platform for a septic system installer company — public website, Filament admin ERP, knowledge base, and AI assistants in one Laravel app.
 
-## ✨ Features
-- 🏠 Public marketing site with hero, services, about, dashboard preview, and contact form
-- 🧱 Service detail pages for installs, tank replacements, drain fields, pumps, permits, and emergencies
-- 📰 Blog / knowledge posts seeded with septic-specific guidance
-- 📚 Knowledge base: common issues, guides, admin manual, troubleshooting
-- 💬 Floating WhatsApp button + public AI chatbot (FAQ demo or live API)
-- 🗂️ Filament ERP at `/admin` — customers, jobs, inventory, invoices, payments, appointments
-- 👥 Roles: Admin, Manager, Staff
-- 📊 Reports dashboard with stats + jobs chart widgets
-- ⚙️ Company settings page
-- 🤖 Admin AI: content generator, automation suggestions, troubleshooting assistant
-- 🌱 Realistic demo seeders for Mid-Hudson septic operations
+## Features
 
-## 🛠️ Tech Stack
-- Laravel 13
-- Filament 3
-- Tailwind CSS 4 + Vite + Livewire + Alpine.js
-- MySQL or SQLite (demo default)
-- OpenAI / Gemini via HTTP (optional keys) with FAQ fallback
-- Spatie Laravel Permission
+### Public website
+- Marketing home with hero, services, about, and contact
+- Dedicated service pages for the septic system installer offer set
+- Blog / journal with seeded posts
+- Knowledge base (common issues, guides, admin notes, troubleshooting)
+- Contact form that saves leads to the database
+- Floating WhatsApp button
+- Public AI chatbot (FAQ-trained; live API when keys are set)
 
-## 🚀 Installation
+### Admin ERP (`/admin`)
+- Customers / clients
+- Jobs / projects / orders
+- Inventory & products
+- Invoices & payments
+- Appointments / scheduling
+- Roles: Admin, Manager, Staff (Spatie Permission)
+- Reports dashboard with stats and charts
+- Company settings
+- AI Studio: content drafts, automation ideas, troubleshooting help
+- Seeded demo data for a complete walkthrough
+
+### AI
+- Public chatbot widget
+- Admin content generator
+- Automation suggestions panel
+- Troubleshooting assistant
+- OpenAI or Gemini via HTTP — FAQ demo mode when keys are empty
+
+## Technology
+
+| Layer | Stack |
+|-------|--------|
+| Backend | Laravel 13, PHP 8.3+ |
+| Admin | Filament 3 |
+| UI | Livewire, Alpine.js, Tailwind CSS |
+| Auth / roles | Spatie Laravel Permission |
+| Database | MySQL or SQLite (local demo) |
+| AI | OpenAI / Gemini REST (`App\Services\AiService`) |
+| Tooling | Composer, Vite, Artisan |
+
+## Getting started
+
 ```bash
 git clone https://github.com/imranbru99/septic-system-installer.git
 cd septic-system-installer
 composer install
 cp .env.example .env
 php artisan key:generate
-touch database/database.sqlite
+# SQLite demo: create database/database.sqlite if needed
 php artisan migrate --seed
-npm install
-npm run build
 php artisan serve
 ```
 
-Admin panel: `http://localhost:8000/admin`  
-Login: `admin@example.com` / `password`
+| Surface | URL |
+|---------|-----|
+| Public site | http://localhost:8000 |
+| Admin | http://localhost:8000/admin |
 
-Configure `OPENAI_API_KEY` or `GEMINI_API_KEY` in `.env` for live AI; otherwise demo FAQ responses are used.
+**Demo login:** `admin@example.com` / `password`
 
-For MySQL, set `DB_CONNECTION=mysql` and related credentials in `.env`, then migrate again.
+Optional in `.env`:
 
-## 🖼️ Screenshots / Visual Dashboard
+```
+OPENAI_API_KEY=
+OPENAI_MODEL=gpt-4o-mini
+GEMINI_API_KEY=
+GEMINI_MODEL=gemini-1.5-flash
+```
+
+## Screenshots
+
 ![Clearbasin septic excavation hero](https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1200&q=80)
 
 ![Heavy equipment for underground septic work](https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=1200&q=80)
@@ -53,11 +83,9 @@ For MySQL, set `DB_CONNECTION=mysql` and related credentials in `.env`, then mig
 
 ![Piping and fittings staged for septic install](https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=1200&q=80)
 
-## 🌐 Live Demo
-Placeholder — deploy to your host and share the public URL + `/admin` demo credentials.
+## Live demo
 
-## 🔍 SEO-Optimized Repo Description Suggestion
-`Clearbasin Septic Systems — Laravel 13 + Filament 3 website, ERP, and AI chatbot for US septic installers (jobs, inventory, invoices, KB).`
+Deploy to Forge, Vapor, or any PHP 8.3+ host, then replace this section with your public URL.
 
 ---
 
@@ -76,3 +104,4 @@ Delivery Mode: Async-ready, Slack, Discord, Jira, GitHub, and production-first a
 | 📧 Direct Email | me@imrandev.bd | Send Email ↗ |
 | 🐦 X (Twitter) | @imrandev_bd | Follow ↗ |
 | 📺 YouTube Tech | @ImranDevBD | Subscribe ↗ |
+
